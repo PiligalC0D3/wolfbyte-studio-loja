@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0f14"/>
+      <stop offset="0.55" stop-color="#101826"/>
+      <stop offset="1" stop-color="#1b1030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4ff"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <circle cx="1050" cy="40" r="190" fill="#2dd4ff" opacity="0.10"/>
+  <circle cx="90" cy="330" r="170" fill="#a855f7" opacity="0.12"/>
+  <text x="600" y="118" text-anchor="middle" font-size="84">🐺</text>
+  <text x="600" y="205" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#ffffff">WOLFBYTE <tspan fill="#2dd4ff">STUDIO</tspan></text>
+  <rect x="470" y="232" width="260" height="6" rx="3" fill="url(#accent)"/>
+  <text x="600" y="292" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#c9d4e3">Loja de impressão 3D · feitos um a um</text>
+</svg>
