@@ -28,6 +28,7 @@
 | **Ímã Dota 2 pintado à mão** | **R$ 10,00** | Ímã de geladeira pintado à mão — 2 por **R$ 18,00** · 4 por **R$ 35,00** |
 | **Hollow Knight pintado à mão** | **R$ 59,00** | Colecionável de mesa pintado à mão, peça única |
 | **Tigela de pipoca Doutor Destino** | **R$ 149,00** | Peça grande para noites de filme — sob encomenda |
+| **Suporte Rádio Baofeng UV-5R** | **R$ 24,90 / R$ 39,90** | Presencial R$ 24,90; Mercado Livre R$ 39,90 com frete grátis, preto ou cinza |
 
 ## 🔗 Links
 
