@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wolfbyte Studio — Peças em 3D sob encomenda</title>
+<meta name="description" content="Presépios, vasos e peças decorativas impressas em 3D em Brasília/DF, a partir de R$ 39,90.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#05070d;color:#e8f6ff}
+header{padding:48px 20px 28px;text-align:center;background:radial-gradient(ellipse at top,#07304a,#05070d 70%);border-bottom:1px solid #0e7490}
+h1{margin:0;font-size:clamp(32px,7vw,56px);letter-spacing:2px;color:#22d3ee;text-shadow:0 0 24px #0891b2}
+.slogan{font-size:clamp(16px,3.5vw,22px);color:#a5f3fc}
+.sub{color:#94a3b8}a{color:#22d3ee}
+main{max-width:1180px;margin:auto;padding:24px 16px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:#0b1220;border:1px solid #164e63;border-radius:16px;overflow:hidden;box-shadow:0 0 18px rgba(34,211,238,.12)}
+.card img{width:100%;height:300px;object-fit:contain;background:#111827;display:block}
+.body{padding:16px}.size{background:#facc15;color:#111827;font-weight:700;border-radius:999px;padding:4px 10px;font-size:13px}
+h2{font-size:19px;margin:12px 0 6px}.note{color:#94a3b8;font-size:14px}
+.old{color:#64748b;text-decoration:line-through;margin:10px 0 0}
+.price{font-size:30px;font-weight:800;color:#22d3ee;margin:2px 0 14px}.price small{font-size:13px;color:#a5f3fc;font-weight:600}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#0891b2;color:white;font-weight:700;font-size:15px;cursor:pointer}
+button:active{background:#0e7490}
+footer{text-align:center;padding:28px 16px;color:#94a3b8;border-top:1px solid #164e63}
+</style></head><body>
+<header><h1>🐺 WOLFBYTE STUDIO</h1>
+<p class="slogan">Da ideia à peça. Do clique ao cliente.</p>
+<p class="sub">Impressão 3D sob encomenda · Brasília/DF · 19 peças a partir de R$ 39,90</p>
+<p><a href="https://www.instagram.com/wolfbytestudio.br/" target="_blank" rel="noopener">@wolfbytestudio.br no Instagram</a></p></header>
+<main><div class="grid">
+<article class="card">
+<img src="img/presepio-ovo.jpg" alt="Presépio Natalino Ovo — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 13 cm</span>
+<h2>Presépio Natalino Ovo — branco mármore</h2>
+<p class="note">Vela LED não inclusa · foto de referência</p>
+<p class="old">R$ 79,90</p>
+<p class="price">R$ 69,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Presépio Natalino Ovo — branco mármore por R$ 69,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/presepio-grande.jpg" alt="Presépio Grande Arco e Reis — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 18 cm</span>
+<h2>Presépio Grande Arco e Reis — branco mármore</h2>
+<p class="note">Foto de referência · foto de referência</p>
+<p class="old">R$ 149,90</p>
+<p class="price">R$ 129,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Presépio Grande Arco e Reis — branco mármore por R$ 129,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/presepio-viagem-belem.jpg" alt="Presépio Viagem a Belém — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 10 cm</span>
+<h2>Presépio Viagem a Belém — branco mármore</h2>
+<p class="note">Foto de referência · foto de referência</p>
+<p class="old">R$ 59,90</p>
+<p class="price">R$ 49,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Presépio Viagem a Belém — branco mármore por R$ 49,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/sagrada-familia.jpg" alt="Escultura Sagrada Família — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 15 cm</span>
+<h2>Escultura Sagrada Família — branco mármore</h2>
+<p class="note">Foto de referência · foto de referência</p>
+<p class="old">R$ 89,90</p>
+<p class="price">R$ 79,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Escultura Sagrada Família — branco mármore por R$ 79,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/conjunto-figuras.jpg" alt="Conjunto Completo Figuras do Presépio — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 15 cm</span>
+<h2>Conjunto Completo Figuras do Presépio — branco mármore</h2>
+<p class="note">Bandeja e vela não inclusas · foto de referência</p>
+<p class="old">R$ 179,90</p>
+<p class="price">R$ 159,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Conjunto Completo Figuras do Presépio — branco mármore por R$ 159,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/presepio-anjo.jpg" alt="Presépio Anjo — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 16 cm</span>
+<h2>Presépio Anjo — branco mármore</h2>
+<p class="note">Vela LED não inclusa · foto de referência</p>
+<p class="old">R$ 119,90</p>
+<p class="price">R$ 99,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Presépio Anjo — branco mármore por R$ 99,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/presepio-3-pecas.jpg" alt="Presépio 3 Peças José, Maria e Menino — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 10 cm</span>
+<h2>Presépio 3 Peças José, Maria e Menino — branco mármore</h2>
+<p class="note">Foto de referência · foto de referência</p>
+<p class="old">R$ 59,90</p>
+<p class="price">R$ 49,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Presépio 3 Peças José, Maria e Menino — branco mármore por R$ 49,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/presepio-asas.jpg" alt="Presépio Asas de Anjo Iluminado — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 15 cm</span>
+<h2>Presépio Asas de Anjo Iluminado — branco mármore</h2>
+<p class="note">LED não incluso · foto de referência</p>
+<p class="old">R$ 109,90</p>
+<p class="price">R$ 89,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Presépio Asas de Anjo Iluminado — branco mármore por R$ 89,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/presepio-arco-gotico.jpg" alt="Presépio Arco Gótico Completo — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 18 cm</span>
+<h2>Presépio Arco Gótico Completo — branco mármore</h2>
+<p class="note">Foto de referência · foto de referência</p>
+<p class="old">R$ 149,90</p>
+<p class="price">R$ 129,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Presépio Arco Gótico Completo — branco mármore por R$ 129,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/tres-reis-magos.jpg" alt="Três Reis Magos — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 12 cm</span>
+<h2>Três Reis Magos — branco mármore</h2>
+<p class="note">Estrela luminosa e vela não inclusas · foto de referência</p>
+<p class="old">R$ 99,90</p>
+<p class="price">R$ 79,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Três Reis Magos — branco mármore por R$ 79,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/nossa-senhora.jpg" alt="Nossa Senhora — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 18 cm</span>
+<h2>Nossa Senhora — branco mármore</h2>
+<p class="note">Rosário não incluso · foto de referência</p>
+<p class="old">R$ 89,90</p>
+<p class="price">R$ 69,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Nossa Senhora — branco mármore por R$ 69,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/gnomos-natal.jpg" alt="Conjunto 3 Gnomos de Natal — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 12 cm</span>
+<h2>Conjunto 3 Gnomos de Natal — branco mármore</h2>
+<p class="note">Foto de referência · foto de referência</p>
+<p class="old">R$ 89,90</p>
+<p class="price">R$ 69,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Conjunto 3 Gnomos de Natal — branco mármore por R$ 69,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/vaso-sentado.jpg" alt="Vaso Fofo Sentado — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 10 cm</span>
+<h2>Vaso Fofo Sentado — branco mármore</h2>
+<p class="note">Planta não inclusa · foto de referência</p>
+<p class="old">R$ 69,90</p>
+<p class="price">R$ 59,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Vaso Fofo Sentado — branco mármore por R$ 59,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/vaso-bracinhos.jpg" alt="Vaso Fofo Bracinhos — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 8 cm</span>
+<h2>Vaso Fofo Bracinhos — branco mármore</h2>
+<p class="note">Planta não inclusa · foto de referência</p>
+<p class="old">R$ 49,90</p>
+<p class="price">R$ 39,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Vaso Fofo Bracinhos — branco mármore por R$ 39,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/vaso-coracao.jpg" alt="Vaso Fofo Coração — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 6 cm</span>
+<h2>Vaso Fofo Coração — branco mármore</h2>
+<p class="note">Planta não inclusa · foto de referência</p>
+<p class="old">R$ 49,90</p>
+<p class="price">R$ 39,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Vaso Fofo Coração — branco mármore por R$ 39,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/vaso-lhama.jpg" alt="Vaso Lhama — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 10 cm</span>
+<h2>Vaso Lhama — branco mármore</h2>
+<p class="note">Planta não inclusa · foto de referência</p>
+<p class="old">R$ 59,90</p>
+<p class="price">R$ 49,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Vaso Lhama — branco mármore por R$ 49,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/vaso-coracao-grande.jpg" alt="Vaso Fofo Coração Grande — branco mármore" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 15 cm</span>
+<h2>Vaso Fofo Coração Grande — branco mármore</h2>
+<p class="note">Planta não inclusa · foto de referência</p>
+<p class="old">R$ 119,90</p>
+<p class="price">R$ 99,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Vaso Fofo Coração Grande — branco mármore por R$ 99,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/bandeja-dachshund.jpg" alt="Bandeja Dachshund — PETG preto" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 20 cm</span>
+<h2>Bandeja Dachshund — PETG preto</h2>
+<p class="note">Itens da foto não inclusos · foto de referência</p>
+<p class="old">R$ 79,90</p>
+<p class="price">R$ 59,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Bandeja Dachshund — PETG preto por R$ 59,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+<article class="card">
+<img src="img/mario-articulado.jpg" alt="Mario Articulado com Bloco ? — sob encomenda, pintado à mão" loading="lazy">
+<div class="body">
+<span class="size">Tamanho ≈ 20 cm</span>
+<h2>Mario Articulado com Bloco ? — sob encomenda, pintado à mão</h2>
+<p class="note">Prazo maior, combinado na conversa · foto de referência</p>
+<p class="old">R$ 299,90</p>
+<p class="price">R$ 249,90 <small>fechando agora · presencial</small></p>
+<button onclick="copiar(this)" data-msg="Olá! Tenho interesse no Mario Articulado com Bloco ? — sob encomenda, pintado à mão por R$ 249,90 (fechando agora, presencial). Ainda está disponível?">Tenho interesse — copiar mensagem</button>
+</div></article>
+</div></main>
+<footer>Wolfbyte Studio · Brasília/DF · Peças sob encomenda, tamanhos aproximados.<br>
+<a href="https://www.instagram.com/wolfbytestudio.br/">@wolfbytestudio.br</a></footer>
+<script>
+async function copiar(b){try{await navigator.clipboard.writeText(b.dataset.msg);b.textContent="Mensagem copiada! Cola no PV ✓";}
+catch(e){prompt("Copia a mensagem:",b.dataset.msg);}}
+</script></body></html>
