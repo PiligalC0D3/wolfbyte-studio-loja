@@ -331,7 +331,7 @@
       <div>
         <span class="personal">Controle pessoal de vendas</span>
         <h2 id="missao-titulo">Missão do Lobo: <span>pagar impressora + materiais</span></h2>
-        <p class="intro">Vendeu alguma peça? Toque em <strong>Vendi</strong> no produto. Cada venda vira XP pelo lucro estimado e empurra a barra até a meta total de <strong id="mission-goal-text">R$ 2.264,30</strong> (impressora + materiais comprados).</p>
+        <p class="intro">Vendeu alguma peça? Toque em <strong>Vendi</strong> no produto. Cada venda vira XP pelo lucro estimado e empurra a barra até a meta total de <strong id="mission-goal-text">R$ 2.085,57</strong> (impressora + materiais comprados).</p>
       </div>
       <div class="level-box" aria-live="polite">
         <div class="label">Nível do lobo</div>
@@ -344,7 +344,7 @@
       <div class="stat"><div class="label">XP total</div><div class="value xp" id="stat-xp">0 XP</div></div>
       <div class="stat"><div class="label">Lucro acumulado</div><div class="value profit" id="stat-profit">R$ 0,00</div></div>
       <div class="stat"><div class="label">Vendas</div><div class="value" id="stat-sales">0</div></div>
-      <div class="stat"><div class="label">Faltam para a meta</div><div class="value" id="stat-remaining">R$ 2.264,30</div></div>
+      <div class="stat"><div class="label">Faltam para a meta</div><div class="value" id="stat-remaining">R$ 2.085,57</div></div>
     </div>
 
     <div class="progress-top">
@@ -354,7 +354,7 @@
     <div class="progress-track" role="progressbar" aria-label="Progresso para pagar impressora e materiais" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
-    <div class="progress-marks"><span>R$ 0</span><span id="progress-half">Metade: R$ 1.132,15</span><span id="progress-goal">Meta: R$ 2.264,30</span></div>
+    <div class="progress-marks"><span>R$ 0</span><span id="progress-half">Metade: R$ 1.042,79</span><span id="progress-goal">Meta: R$ 2.085,57</span></div>
     <div class="goal-breakdown" id="goal-breakdown" aria-live="polite"></div>
 
     <h3>Compras de material</h3>
@@ -383,11 +383,11 @@
       </div>
       <div class="achievement" data-achievement="half">
         <div class="icon" aria-hidden="true">½</div>
-        <div><div class="title">Metade da meta</div><div class="status">Bloqueada — R$ 1.132,15 de lucro</div></div>
+        <div><div class="title">Metade da meta</div><div class="status">Bloqueada — R$ 1.042,79 de lucro</div></div>
       </div>
       <div class="achievement" data-achievement="goal">
         <div class="icon" aria-hidden="true">★</div>
-        <div><div class="title">Meta batida</div><div class="status">Bloqueada — R$ 2.264,30 de lucro</div></div>
+        <div><div class="title">Meta batida</div><div class="status">Bloqueada — R$ 2.085,57 de lucro</div></div>
       </div>
     </div>
 
@@ -425,9 +425,9 @@
       <article class="goal-card" data-goal="printer">
         <div class="goal-top"><div class="goal-num" aria-hidden="true">1</div><span class="goal-selo">Selo: Impressora + materiais pagos</span></div>
         <h3>Pagar impressora + materiais</h3>
-        <p class="desc" id="printer-goal-desc">Juntar <strong>R$ 2.264,30</strong> de lucro com as vendas e quitar a A1 Mini e os materiais.</p>
+        <p class="desc" id="printer-goal-desc">Juntar <strong>R$ 2.085,57</strong> de lucro com as vendas e quitar a A1 Mini e os materiais.</p>
         <div class="goal-progress" role="progressbar" aria-label="Progresso para pagar impressora e materiais" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill printer"></div></div>
-        <div class="goal-meta"><span class="goal-value">R$ 0,00 de R$ 2.264,30</span><span class="pct">0%</span></div>
+        <div class="goal-meta"><span class="goal-value">R$ 0,00 de R$ 2.085,57</span><span class="pct">0%</span></div>
         <div class="goal-conquista">Conquista: “Impressora quitada” — bloqueada</div>
         <div class="goal-auto">Avança sozinha a cada venda registrada.</div>
       </article>
@@ -679,19 +679,25 @@
   var materials = [];
   var seededMaterials = false;
   var seededAccessories = false;
-  /* rolos já comprados, valores confirmados por Michel em 26/12/2026;
-     semeados uma única vez (flag seededMaterials) e removíveis */
-  var DEFAULT_MATERIALS = [
-    { id:'seed-petg-cinza-claro-1kg', name:'PETG cinza claro 1 kg', value:69.38, at:'sem-data' },
+  var seededDetailedMaterials = false;
+  /* compras já feitas, detalhadas pelo Trello (PARCELAS) em 26/12/2026:
+     os R$ 241,87 de "acessórios" já incluíam PLA mármore + PETG cinza,
+     então a lista detalhada abaixo substitui o seed genérico pra não
+     contar os rolos duas vezes. Total: R$ 282,58.
+     Semeados uma única vez (flag seededDetailedMaterials) e removíveis. */
+  var DEFAULT_ROLLS = [
     { id:'seed-pla-branco-marmore-1kg', name:'PLA branco mármore 1 kg', value:109.35, at:'sem-data' },
+    { id:'seed-petg-cinza-claro-1kg', name:'PETG cinza claro 1 kg', value:69.38, at:'sem-data' },
     { id:'seed-petg-preto-masterprint-1kg', name:'PETG preto Masterprint 1 kg', value:40.71, at:'sem-data' }
   ];
-  /* acessórios aprovados em 26/12: flag própria (seededAccessories) pra semear
-     uma única vez mesmo em estado que já tem os 3 rolos, sem duplicar rolo
-     nem ressuscitar se Michel remover */
-  var DEFAULT_ACCESSORIES = [
-    { id:'seed-acessorios-impressao-3d', name:'Acessórios impressão 3D', value:241.87, at:'sem-data' }
+  var DEFAULT_DETAILED_ACCESSORIES = [
+    { id:'seed-imas-50mm', name:'Ímãs 50mm', value:27.90, at:'sem-data' },
+    { id:'seed-super-bond', name:'Super Bond', value:9.99, at:'sem-data' },
+    { id:'seed-cola-tekbond-793', name:'Cola TekBond 793', value:8.85, at:'sem-data' },
+    { id:'seed-fita-dupla-face', name:'Fita dupla face', value:16.40, at:'sem-data' }
   ];
+  /* seed genérico antigo, removido na migração (dupla contagem) */
+  var LEGACY_GENERIC_ACCESSORY_ID = 'seed-acessorios-impressao-3d';
   var printedCount = 0;
   var createdCount = 0;
   var saleCounter = 0;
@@ -847,7 +853,28 @@
     return isFinite(count) && count > 0 ? Math.min(count, 100000) : 0;
   }
   function seedDefaultMaterials(){
-    var seeded = false;
+    /* migração pra lista detalhada sem dupla contagem:
+       - remove o seed genérico "Acessórios impressão 3D R$ 241,87" se existir
+         (ele já incluía PLA mármore + PETG cinza);
+       - rolos só semeiam se a flag antiga seededMaterials não estiver posta
+         (flag posta + rolo ausente = Michel removeu, não ressuscita);
+       - acessórios detalhados semeiam se seededAccessories não estiver posta
+         OU se o genérico estava presente (troca pelo detalhe); flag posta e
+         genérico ausente = remoção respeitada, não ressuscita;
+       - seededDetailedMaterials marca a migração feita uma única vez. */
+    var hadGeneric = materials.some(function(item){
+      return item.id === LEGACY_GENERIC_ACCESSORY_ID;
+    });
+    if (hadGeneric) {
+      materials = materials.filter(function(item){
+        return item.id !== LEGACY_GENERIC_ACCESSORY_ID;
+      });
+    }
+    if (seededDetailedMaterials) {
+      seededMaterials = true;
+      seededAccessories = true;
+      return hadGeneric;
+    }
     var existingIds = {};
     materials.forEach(function(item){ existingIds[item.id] = true; });
     function seedList(list){
@@ -858,15 +885,19 @@
         }
       });
     }
-    if (!seededMaterials) { seededMaterials = true; seedList(DEFAULT_MATERIALS); seeded = true; }
-    if (!seededAccessories) { seededAccessories = true; seedList(DEFAULT_ACCESSORIES); seeded = true; }
-    return seeded;
+    if (!seededMaterials) seedList(DEFAULT_ROLLS);
+    if (!seededAccessories || hadGeneric) seedList(DEFAULT_DETAILED_ACCESSORIES);
+    seededMaterials = true;
+    seededAccessories = true;
+    seededDetailedMaterials = true;
+    return true;
   }
   function applyState(state){
     sales = normalizeSales(state && state.sales, false);
     materials = normalizeMaterials(state && state.materials, false);
     seededMaterials = !!(state && state.seededMaterials);
     seededAccessories = !!(state && state.seededAccessories);
+    seededDetailedMaterials = !!(state && state.seededDetailedMaterials);
     seedDefaultMaterials();
     printedCount = normalizeCount(state && state.printed);
     createdCount = normalizeCount(state && state.created);
@@ -876,7 +907,7 @@
     if (!storage) return false;
     try {
       storage.setItem(STORAGE_KEY, JSON.stringify({
-        version: 5,
+        version: 6,
         savedAt: new Date().toISOString(),
         goal: missionGoal(),
         printerGoal: PRINTER_GOAL,
@@ -884,6 +915,7 @@
         materials: materials,
         seededMaterials: seededMaterials,
         seededAccessories: seededAccessories,
+        seededDetailedMaterials: seededDetailedMaterials,
         printed: printedCount,
         created: createdCount
       }));
@@ -899,7 +931,7 @@
       var raw = storage.getItem(STORAGE_KEY);
       if (!raw) { applyState(null); persist(); return false; }
       var parsed = JSON.parse(raw);
-      var needsSeed = !(parsed && parsed.seededMaterials && parsed.seededAccessories);
+      var needsSeed = !(parsed && parsed.seededDetailedMaterials);
       applyState(parsed);
       if (needsSeed) persist();
       return sales.length > 0 || materials.length > 0 || printedCount > 0 || createdCount > 0;
@@ -1243,7 +1275,7 @@
 
   els.download.addEventListener('click', function(){
     var payload = {
-      version: 5,
+      version: 6,
       exportedAt: new Date().toISOString(),
       goal: missionGoal(),
       printerGoal: PRINTER_GOAL,
@@ -1251,6 +1283,7 @@
       materials: materials,
       seededMaterials: seededMaterials,
       seededAccessories: seededAccessories,
+      seededDetailedMaterials: seededDetailedMaterials,
       printed: printedCount,
       created: createdCount
     };
@@ -1279,6 +1312,7 @@
         materials = normalizeMaterials(parsed && parsed.materials, false);
         seededMaterials = !!(parsed && parsed.seededMaterials);
         seededAccessories = !!(parsed && parsed.seededAccessories);
+        seededDetailedMaterials = !!(parsed && parsed.seededDetailedMaterials);
         seedDefaultMaterials();
         printedCount = normalizeCount(parsed && parsed.printed);
         createdCount = normalizeCount(parsed && parsed.created);
@@ -1336,6 +1370,7 @@
       /* aba antiga sem a flag não ressuscita rolo já semeado/removido aqui */
       if (incoming && seededMaterials) incoming.seededMaterials = true;
       if (incoming && seededAccessories) incoming.seededAccessories = true;
+      if (incoming && seededDetailedMaterials) incoming.seededDetailedMaterials = true;
       applyState(incoming);
     } catch (error) {
       return;
