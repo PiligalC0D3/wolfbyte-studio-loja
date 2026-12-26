@@ -412,16 +412,16 @@
       </article>
 
       <article class="goal-card" data-goal="printed">
-        <div class="goal-top"><div class="goal-num" aria-hidden="true">3</div><span class="goal-selo">Selo: 20 produtos impressos</span></div>
-        <h3>Imprimir 20 produtos</h3>
-        <p class="desc">Produção a todo vapor: <strong>20 produtos impressos</strong> saindo da A1 Mini. Terminou uma peça? Marca aqui.</p>
-        <div class="goal-progress" role="progressbar" aria-label="Progresso de produtos impressos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill printed"></div></div>
-        <div class="goal-meta"><span class="goal-value">0 de 20 produtos</span><span class="pct">0%</span></div>
+        <div class="goal-top"><div class="goal-num" aria-hidden="true">3</div><span class="goal-selo">Selo: 20 itens tabacaria</span></div>
+        <h3>Imprimir 20 itens pra tabacaria</h3>
+        <p class="desc">Contam <strong>só itens da tabacaria pra venda</strong>: capas de isqueiro, caixinha e outros itens pro balcão da distribuidora, mistura livre (ex.: 10 capas + 10 outros itens = 20). ET, teste e amostra em PLA não contam. Terminou uma peça pra venda? Marca aqui.</p>
+        <div class="goal-progress" role="progressbar" aria-label="Progresso de itens de tabacaria impressos pra venda" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill printed"></div></div>
+        <div class="goal-meta"><span class="goal-value">0 de 20 itens tabacaria</span><span class="pct">0%</span></div>
         <div class="goal-conquista">Conquista: “Fábrica de um lobo só” — bloqueada</div>
         <div class="goal-actions">
           <span class="goal-count" id="printed-count">0</span>
-          <button type="button" class="goal-plus" id="printed-plus">+1 produto impresso</button>
-          <button type="button" class="goal-minus" id="printed-minus" disabled aria-label="Desfazer um produto impresso">−1</button>
+          <button type="button" class="goal-plus" id="printed-plus">+1 item tabacaria</button>
+          <button type="button" class="goal-minus" id="printed-minus" disabled aria-label="Desfazer um item de tabacaria">−1</button>
         </div>
       </article>
 
@@ -637,7 +637,7 @@
   var GOAL_INFO = {
     printer:  { selo:'★ Impressora paga',        conquista:'Impressora quitada' },
     filament: { selo:'★ Estoque de filamento',   conquista:'Toca abastecida' },
-    printed:  { selo:'★ 20 produtos impressos',  conquista:'Fábrica de um lobo só' },
+    printed:  { selo:'★ 20 itens tabacaria',  conquista:'Fábrica de um lobo só' },
     created:  { selo:'★ 3 produtos próprios',    conquista:'Inventor da alcateia' }
   };
   var sales = [];
@@ -840,7 +840,7 @@
       } else if (key === 'filament') {
         value.textContent = money.format(goal.current) + ' de ' + money.format(FILAMENT_GOAL) + ' reservados';
       } else if (key === 'printed') {
-        value.textContent = printedCount + ' de ' + PRINTED_GOAL + ' produtos';
+        value.textContent = printedCount + ' de ' + PRINTED_GOAL + ' itens tabacaria';
       } else {
         value.textContent = createdCount + ' de ' + CREATED_GOAL + ' produtos';
       }
@@ -1012,7 +1012,7 @@
     var saved = persist();
     render();
     var label = kind === 'printed' ?
-      printedCount + ' de ' + PRINTED_GOAL + ' produtos impressos' :
+      printedCount + ' de ' + PRINTED_GOAL + ' itens tabacaria' :
       createdCount + ' de ' + CREATED_GOAL + ' produtos novos criados';
     var message = (delta > 0 ? 'Marcado! ' : 'Desfeito. ') + label + '.';
     message += goalUnlockMessage(newlyDoneGoals(goalsBefore, goalsState()));
@@ -1062,7 +1062,7 @@
         render();
         setFeedback('Backup restaurado: ' + sales.length +
           (sales.length === 1 ? ' venda carregada' : ' vendas carregadas') +
-          ', ' + printedCount + ' produtos impressos e ' + createdCount +
+          ', ' + printedCount + ' itens tabacaria e ' + createdCount +
           ' produtos novos.' + savedNote(saved), !saved);
       } catch (error) {
         setFeedback('Não consegui restaurar esse arquivo. Confira se é o backup de vendas da Wolfbyte.', true);
@@ -1119,7 +1119,7 @@
   if (hadSavedProgress) {
     setFeedback('Progresso carregado deste navegador: ' + sales.length +
       (sales.length === 1 ? ' venda' : ' vendas') + ', ' + printedCount +
-      ' produtos impressos e ' + createdCount + ' produtos novos. Pode continuar de onde parou.');
+      ' itens tabacaria e ' + createdCount + ' produtos novos. Pode continuar de onde parou.');
   }
 })();
 </script>
