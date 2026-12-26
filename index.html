@@ -331,7 +331,7 @@
       <div>
         <span class="personal">Controle pessoal de vendas</span>
         <h2 id="missao-titulo">Missão do Lobo: <span>pagar impressora + materiais</span></h2>
-        <p class="intro">Vendeu alguma peça? Toque em <strong>Vendi</strong> no produto. Cada venda vira XP pelo lucro estimado e empurra a barra até a meta total de <strong id="mission-goal-text">R$ 2.085,57</strong> (impressora + materiais comprados).</p>
+        <p class="intro">Vendeu alguma peça? Toque em <strong>Vendi</strong> no produto. Cada venda vira XP pelo lucro estimado e empurra a barra até a meta total de <strong id="mission-goal-text">R$ 2.092,56</strong> (impressora + materiais comprados).</p>
       </div>
       <div class="level-box" aria-live="polite">
         <div class="label">Nível do lobo</div>
@@ -344,7 +344,7 @@
       <div class="stat"><div class="label">XP total</div><div class="value xp" id="stat-xp">0 XP</div></div>
       <div class="stat"><div class="label">Lucro acumulado</div><div class="value profit" id="stat-profit">R$ 0,00</div></div>
       <div class="stat"><div class="label">Vendas</div><div class="value" id="stat-sales">0</div></div>
-      <div class="stat"><div class="label">Faltam para a meta</div><div class="value" id="stat-remaining">R$ 2.085,57</div></div>
+      <div class="stat"><div class="label">Faltam para a meta</div><div class="value" id="stat-remaining">R$ 2.092,56</div></div>
     </div>
 
     <div class="progress-top">
@@ -354,7 +354,7 @@
     <div class="progress-track" role="progressbar" aria-label="Progresso para pagar impressora e materiais" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
-    <div class="progress-marks"><span>R$ 0</span><span id="progress-half">Metade: R$ 1.042,79</span><span id="progress-goal">Meta: R$ 2.085,57</span></div>
+    <div class="progress-marks"><span>R$ 0</span><span id="progress-half">Metade: R$ 1.046,28</span><span id="progress-goal">Meta: R$ 2.092,56</span></div>
     <div class="goal-breakdown" id="goal-breakdown" aria-live="polite"></div>
 
     <h3>Compras de material</h3>
@@ -383,11 +383,11 @@
       </div>
       <div class="achievement" data-achievement="half">
         <div class="icon" aria-hidden="true">½</div>
-        <div><div class="title">Metade da meta</div><div class="status">Bloqueada — R$ 1.042,79 de lucro</div></div>
+        <div><div class="title">Metade da meta</div><div class="status">Bloqueada — R$ 1.046,28 de lucro</div></div>
       </div>
       <div class="achievement" data-achievement="goal">
         <div class="icon" aria-hidden="true">★</div>
-        <div><div class="title">Meta batida</div><div class="status">Bloqueada — R$ 2.085,57 de lucro</div></div>
+        <div><div class="title">Meta batida</div><div class="status">Bloqueada — R$ 2.092,56 de lucro</div></div>
       </div>
     </div>
 
@@ -425,9 +425,9 @@
       <article class="goal-card" data-goal="printer">
         <div class="goal-top"><div class="goal-num" aria-hidden="true">1</div><span class="goal-selo">Selo: Impressora + materiais pagos</span></div>
         <h3>Pagar impressora + materiais</h3>
-        <p class="desc" id="printer-goal-desc">Juntar <strong>R$ 2.085,57</strong> de lucro com as vendas e quitar a A1 Mini e os materiais.</p>
+        <p class="desc" id="printer-goal-desc">Juntar <strong>R$ 2.092,56</strong> de lucro com as vendas e quitar a A1 Mini e os materiais.</p>
         <div class="goal-progress" role="progressbar" aria-label="Progresso para pagar impressora e materiais" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill printer"></div></div>
-        <div class="goal-meta"><span class="goal-value">R$ 0,00 de R$ 2.085,57</span><span class="pct">0%</span></div>
+        <div class="goal-meta"><span class="goal-value">R$ 0,00 de R$ 2.092,56</span><span class="pct">0%</span></div>
         <div class="goal-conquista">Conquista: “Impressora quitada” — bloqueada</div>
         <div class="goal-auto">Avança sozinha a cada venda registrada.</div>
       </article>
@@ -680,11 +680,14 @@
   var seededMaterials = false;
   var seededAccessories = false;
   var seededDetailedMaterials = false;
+  var seededMicrofiberCloth = false;
   /* compras já feitas, detalhadas pelo Trello (PARCELAS) em 26/12/2026:
      os R$ 241,87 de "acessórios" já incluíam PLA mármore + PETG cinza,
      então a lista detalhada abaixo substitui o seed genérico pra não
-     contar os rolos duas vezes. Total: R$ 282,58.
-     Semeados uma única vez (flag seededDetailedMaterials) e removíveis. */
+     contar os rolos duas vezes. Com o pano de microfibra abaixo
+     (R$ 6,99 aproximados, informados por Michel em 26/12/2026), o total
+     de materiais semeados é R$ 289,57.
+     Semeados uma única vez (flags próprias) e removíveis/editáveis. */
   var DEFAULT_ROLLS = [
     { id:'seed-pla-branco-marmore-1kg', name:'PLA branco mármore 1 kg', value:109.35, at:'sem-data' },
     { id:'seed-petg-cinza-claro-1kg', name:'PETG cinza claro 1 kg', value:69.38, at:'sem-data' },
@@ -696,6 +699,13 @@
     { id:'seed-cola-tekbond-793', name:'Cola TekBond 793', value:8.85, at:'sem-data' },
     { id:'seed-fita-dupla-face', name:'Fita dupla face', value:16.40, at:'sem-data' }
   ];
+  var DEFAULT_MICROFIBER_CLOTH = {
+    id:'seed-pano-microfibra',
+    name:'Pano de microfibra',
+    value:6.99,
+    at:'sem-data',
+    note:'Valor aproximado informado por Michel em 26/12/2026; pode editar ou remover.'
+  };
   /* seed genérico antigo, removido na migração (dupla contagem) */
   var LEGACY_GENERIC_ACCESSORY_ID = 'seed-acessorios-impressao-3d';
   var printedCount = 0;
@@ -839,12 +849,16 @@
         if (strict) throw new Error('invalid');
         return;
       }
-      normalized.push({
+      var normalizedItem = {
         id: String(item.id || ('material-restaurado-' + index + '-' + Date.now())),
         name: item.name.trim().slice(0, 80),
         value: roundMoney(value),
         at: item.at || new Date().toISOString()
-      });
+      };
+      if (typeof item.note === 'string' && item.note.trim()) {
+        normalizedItem.note = item.note.trim().slice(0, 160);
+      }
+      normalized.push(normalizedItem);
     });
     return normalized;
   }
@@ -861,7 +875,10 @@
        - acessórios detalhados semeiam se seededAccessories não estiver posta
          OU se o genérico estava presente (troca pelo detalhe); flag posta e
          genérico ausente = remoção respeitada, não ressuscita;
-       - seededDetailedMaterials marca a migração feita uma única vez. */
+       - seededDetailedMaterials marca a migração feita uma única vez;
+       - pano de microfibra tem flag própria (seededMicrofiberCloth), para
+         semear uma única vez mesmo em estado já migrado e não ressuscitar
+         se Michel remover. */
     var hadGeneric = materials.some(function(item){
       return item.id === LEGACY_GENERIC_ACCESSORY_ID;
     });
@@ -870,26 +887,36 @@
         return item.id !== LEGACY_GENERIC_ACCESSORY_ID;
       });
     }
-    if (seededDetailedMaterials) {
-      seededMaterials = true;
-      seededAccessories = true;
-      return hadGeneric;
-    }
     var existingIds = {};
     materials.forEach(function(item){ existingIds[item.id] = true; });
     function seedList(list){
       list.forEach(function(item){
         if (!existingIds[item.id]) {
-          materials.push({ id: item.id, name: item.name, value: item.value, at: item.at });
+          var seededItem = { id: item.id, name: item.name, value: item.value, at: item.at };
+          if (item.note) seededItem.note = item.note;
+          materials.push(seededItem);
           existingIds[item.id] = true;
         }
       });
     }
-    if (!seededMaterials) seedList(DEFAULT_ROLLS);
-    if (!seededAccessories || hadGeneric) seedList(DEFAULT_DETAILED_ACCESSORIES);
+    if (!seededDetailedMaterials) {
+      if (!seededMaterials) seedList(DEFAULT_ROLLS);
+      if (!seededAccessories || hadGeneric) seedList(DEFAULT_DETAILED_ACCESSORIES);
+    }
+    if (!seededMicrofiberCloth) {
+      var alreadyHasCloth = materials.some(function(item){
+        var normalizedName = item.name.toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return item.id === DEFAULT_MICROFIBER_CLOTH.id ||
+          (normalizedName.indexOf('pano') !== -1 &&
+           normalizedName.indexOf('microfibra') !== -1);
+      });
+      if (!alreadyHasCloth) seedList([DEFAULT_MICROFIBER_CLOTH]);
+    }
     seededMaterials = true;
     seededAccessories = true;
     seededDetailedMaterials = true;
+    seededMicrofiberCloth = true;
     return true;
   }
   function applyState(state){
@@ -898,6 +925,7 @@
     seededMaterials = !!(state && state.seededMaterials);
     seededAccessories = !!(state && state.seededAccessories);
     seededDetailedMaterials = !!(state && state.seededDetailedMaterials);
+    seededMicrofiberCloth = !!(state && state.seededMicrofiberCloth);
     seedDefaultMaterials();
     printedCount = normalizeCount(state && state.printed);
     createdCount = normalizeCount(state && state.created);
@@ -907,7 +935,7 @@
     if (!storage) return false;
     try {
       storage.setItem(STORAGE_KEY, JSON.stringify({
-        version: 6,
+        version: 7,
         savedAt: new Date().toISOString(),
         goal: missionGoal(),
         printerGoal: PRINTER_GOAL,
@@ -916,6 +944,7 @@
         seededMaterials: seededMaterials,
         seededAccessories: seededAccessories,
         seededDetailedMaterials: seededDetailedMaterials,
+        seededMicrofiberCloth: seededMicrofiberCloth,
         printed: printedCount,
         created: createdCount
       }));
@@ -931,7 +960,8 @@
       var raw = storage.getItem(STORAGE_KEY);
       if (!raw) { applyState(null); persist(); return false; }
       var parsed = JSON.parse(raw);
-      var needsSeed = !(parsed && parsed.seededDetailedMaterials);
+      var needsSeed = !(parsed && parsed.seededDetailedMaterials) ||
+        !(parsed && parsed.seededMicrofiberCloth);
       applyState(parsed);
       if (needsSeed) persist();
       return sales.length > 0 || materials.length > 0 || printedCount > 0 || createdCount > 0;
@@ -1097,16 +1127,44 @@
       var meta = document.createElement('div');
       var side = document.createElement('div');
       var value = document.createElement('div');
+      var edit = document.createElement('button');
       var remove = document.createElement('button');
       name.className = 'sale-name';
       name.textContent = item.name;
       meta.className = 'sale-meta';
-      meta.textContent = formatDate(item.at) + ' · entrou na meta da missão';
+      meta.textContent = formatDate(item.at) + ' · entrou na meta da missão' +
+        (item.note ? ' · ' + item.note : '');
       main.appendChild(name);
       main.appendChild(meta);
       side.className = 'sale-side';
       value.className = 'material-value';
       value.textContent = money.format(item.value);
+      edit.type = 'button';
+      edit.className = 'small-btn';
+      edit.textContent = 'Editar valor';
+      edit.setAttribute('aria-label', 'Editar valor da compra de material ' + item.name);
+      edit.addEventListener('click', function(){
+        var typed = window.prompt(
+          'Novo valor para ' + item.name + ' (R$):',
+          String(item.value).replace('.', ',')
+        );
+        if (typed === null) return;
+        var parsedValue = Number(String(typed).trim().replace(/\s/g, '')
+          .replace(/^R\$/, '').replace(/\.(?=\d{3}(,|$))/g, '').replace(',', '.'));
+        if (!isFinite(parsedValue) || parsedValue <= 0 || parsedValue > 100000) {
+          setFeedback('Valor inválido. Use um valor maior que zero, ex.: 6,99.', true);
+          return;
+        }
+        item.value = roundMoney(parsedValue);
+        if (item.id === DEFAULT_MICROFIBER_CLOTH.id) {
+          item.note = 'Valor ajustado por Michel.';
+        }
+        resetClear();
+        var saved = persist();
+        render();
+        setFeedback('Valor atualizado: ' + item.name + ' (' + money.format(item.value) +
+          '). Nova meta total: ' + money.format(missionGoal()) + '.' + savedNote(saved), !saved);
+      });
       remove.type = 'button';
       remove.className = 'small-btn danger';
       remove.textContent = 'Remover';
@@ -1120,6 +1178,7 @@
           '). Nova meta total: ' + money.format(missionGoal()) + '.' + savedNote(saved), !saved);
       });
       side.appendChild(value);
+      side.appendChild(edit);
       side.appendChild(remove);
       li.appendChild(main);
       li.appendChild(side);
@@ -1275,7 +1334,7 @@
 
   els.download.addEventListener('click', function(){
     var payload = {
-      version: 6,
+      version: 7,
       exportedAt: new Date().toISOString(),
       goal: missionGoal(),
       printerGoal: PRINTER_GOAL,
@@ -1284,6 +1343,7 @@
       seededMaterials: seededMaterials,
       seededAccessories: seededAccessories,
       seededDetailedMaterials: seededDetailedMaterials,
+      seededMicrofiberCloth: seededMicrofiberCloth,
       printed: printedCount,
       created: createdCount
     };
@@ -1313,6 +1373,7 @@
         seededMaterials = !!(parsed && parsed.seededMaterials);
         seededAccessories = !!(parsed && parsed.seededAccessories);
         seededDetailedMaterials = !!(parsed && parsed.seededDetailedMaterials);
+        seededMicrofiberCloth = !!(parsed && parsed.seededMicrofiberCloth);
         seedDefaultMaterials();
         printedCount = normalizeCount(parsed && parsed.printed);
         createdCount = normalizeCount(parsed && parsed.created);
@@ -1371,6 +1432,16 @@
       if (incoming && seededMaterials) incoming.seededMaterials = true;
       if (incoming && seededAccessories) incoming.seededAccessories = true;
       if (incoming && seededDetailedMaterials) incoming.seededDetailedMaterials = true;
+      if (incoming && seededMicrofiberCloth) {
+        incoming.seededMicrofiberCloth = true;
+        /* aba antiga não ressuscita o pano se ele já foi removido aqui */
+        if (Array.isArray(incoming.materials) &&
+            !materials.some(function(item){ return item.id === DEFAULT_MICROFIBER_CLOTH.id; })) {
+          incoming.materials = incoming.materials.filter(function(item){
+            return !item || item.id !== DEFAULT_MICROFIBER_CLOTH.id;
+          });
+        }
+      }
       applyState(incoming);
     } catch (error) {
       return;
