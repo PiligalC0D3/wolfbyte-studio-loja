@@ -131,6 +131,22 @@
   .history .sale-meta{color:var(--muted);font-size:.92rem;line-height:1.5;margin-top:2px}
   .history .sale-side{display:flex;align-items:center;gap:12px;text-align:right}
   .history .sale-xp{color:var(--cyan2);font-weight:800;white-space:nowrap}
+  .goal-breakdown{
+    display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding:14px 16px;
+    border:1px solid rgba(251,191,36,.4);border-radius:15px;background:rgba(251,191,36,.06);
+    line-height:1.5;font-weight:700;
+  }
+  .goal-breakdown .total{color:var(--amber)}
+  .material-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .material-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--muted);font-size:.9rem}
+  .material-form label.name{flex:2 1 220px}
+  .material-form label.value{flex:1 1 140px}
+  .material-form input{
+    min-height:46px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);
+    background:#041017;color:var(--ink);font:inherit;font-weight:700;
+  }
+  .material-form button{align-self:flex-end;min-height:46px}
+  .material-value{color:var(--amber);font-weight:800;white-space:nowrap}
   .empty{
     margin-top:14px;padding:20px;border:1.5px dashed var(--line);border-radius:15px;
     color:var(--muted);text-align:center;line-height:1.55;
@@ -314,8 +330,8 @@
     <div class="mission-head">
       <div>
         <span class="personal">Controle pessoal de vendas</span>
-        <h2 id="missao-titulo">Missão do Lobo: <span>pagar a impressora</span></h2>
-        <p class="intro">Vendeu alguma peça? Toque em <strong>Vendi</strong> no produto. Cada venda vira XP pelo lucro estimado e empurra a barra até a meta de <strong>R$ 1.802,99</strong>.</p>
+        <h2 id="missao-titulo">Missão do Lobo: <span>pagar impressora + materiais</span></h2>
+        <p class="intro">Vendeu alguma peça? Toque em <strong>Vendi</strong> no produto. Cada venda vira XP pelo lucro estimado e empurra a barra até a meta total de <strong id="mission-goal-text">R$ 1.802,99</strong> (impressora + materiais comprados).</p>
       </div>
       <div class="level-box" aria-live="polite">
         <div class="label">Nível do lobo</div>
@@ -332,13 +348,28 @@
     </div>
 
     <div class="progress-top">
-      <span>Progresso para pagar a impressora</span>
+      <span>Progresso para pagar impressora + materiais</span>
       <span class="pct" id="progress-pct">0%</span>
     </div>
-    <div class="progress-track" role="progressbar" aria-label="Progresso para pagar a impressora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+    <div class="progress-track" role="progressbar" aria-label="Progresso para pagar impressora e materiais" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
-    <div class="progress-marks"><span>R$ 0</span><span>Metade: R$ 901,50</span><span>Meta: R$ 1.802,99</span></div>
+    <div class="progress-marks"><span>R$ 0</span><span id="progress-half">Metade: R$ 901,50</span><span id="progress-goal">Meta: R$ 1.802,99</span></div>
+    <div class="goal-breakdown" id="goal-breakdown" aria-live="polite"></div>
+
+    <h3>Compras de material</h3>
+    <p class="backup-note">Comprou PETG, PLA ou outro material? Registra aqui: o valor entra na meta junto com a impressora, pra missão só fechar quando tudo se pagar.</p>
+    <div class="material-form">
+      <label class="name">Material
+        <input type="text" id="material-name" placeholder="Ex.: PETG preto 1 kg" maxlength="80" autocomplete="off">
+      </label>
+      <label class="value">Valor (R$)
+        <input type="text" id="material-value" placeholder="Ex.: 45,90" inputmode="decimal" autocomplete="off">
+      </label>
+      <button type="button" class="small-btn primary" id="add-material">Adicionar à meta</button>
+    </div>
+    <div class="empty" id="materials-empty">Nenhuma compra de material registrada ainda. A meta está só com a impressora.</div>
+    <ul class="history" id="materials-history"></ul>
 
     <h3>Conquistas</h3>
     <div class="achievements">
@@ -392,10 +423,10 @@
 
     <div class="goal-grid">
       <article class="goal-card" data-goal="printer">
-        <div class="goal-top"><div class="goal-num" aria-hidden="true">1</div><span class="goal-selo">Selo: Impressora paga</span></div>
-        <h3>Pagar a impressora</h3>
-        <p class="desc">Juntar <strong>R$ 1.802,99</strong> de lucro com as vendas e quitar a A1 Mini.</p>
-        <div class="goal-progress" role="progressbar" aria-label="Progresso para pagar a impressora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill printer"></div></div>
+        <div class="goal-top"><div class="goal-num" aria-hidden="true">1</div><span class="goal-selo">Selo: Impressora + materiais pagos</span></div>
+        <h3>Pagar impressora + materiais</h3>
+        <p class="desc" id="printer-goal-desc">Juntar <strong>R$ 1.802,99</strong> de lucro com as vendas e quitar a A1 Mini e os materiais.</p>
+        <div class="goal-progress" role="progressbar" aria-label="Progresso para pagar impressora e materiais" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="goal-fill printer"></div></div>
         <div class="goal-meta"><span class="goal-value">R$ 0,00 de R$ 1.802,99</span><span class="pct">0%</span></div>
         <div class="goal-conquista">Conquista: “Impressora quitada” — bloqueada</div>
         <div class="goal-auto">Avança sozinha a cada venda registrada.</div>
@@ -630,7 +661,7 @@
     });
   });
 
-  var GOAL = 1802.99;
+  var PRINTER_GOAL = 1802.99;
   var LEVEL_STEP = 250;
   var STORAGE_KEY = 'wolfbyte-studio-vendas-v1';
   var LEVEL_NAMES = ['Filhote','Explorador','Caçador','Guardião','Alfa','Lenda da alcateia','Mestre Wolfbyte'];
@@ -639,12 +670,13 @@
   var CREATED_GOAL = 3;
   var EVO_TITLES = ['Toca inicial','Toca equipada','Oficina do lobo','Alcateia criativa','Império Wolfbyte'];
   var GOAL_INFO = {
-    printer:  { selo:'★ Impressora paga',        conquista:'Impressora quitada' },
+    printer:  { selo:'★ Impressora + materiais pagos', conquista:'Impressora e materiais quitados' },
     filament: { selo:'★ Estoque de filamento',   conquista:'Toca abastecida' },
     printed:  { selo:'★ 20 itens tabacaria',  conquista:'Fábrica de um lobo só' },
     created:  { selo:'★ 3 produtos próprios',    conquista:'Inventor da alcateia' }
   };
   var sales = [];
+  var materials = [];
   var printedCount = 0;
   var createdCount = 0;
   var saleCounter = 0;
@@ -682,7 +714,17 @@
     printedPlus: document.getElementById('printed-plus'),
     printedMinus: document.getElementById('printed-minus'),
     createdPlus: document.getElementById('created-plus'),
-    createdMinus: document.getElementById('created-minus')
+    createdMinus: document.getElementById('created-minus'),
+    missionGoalText: document.getElementById('mission-goal-text'),
+    progressHalf: document.getElementById('progress-half'),
+    progressGoal: document.getElementById('progress-goal'),
+    goalBreakdown: document.getElementById('goal-breakdown'),
+    materialName: document.getElementById('material-name'),
+    materialValue: document.getElementById('material-value'),
+    addMaterial: document.getElementById('add-material'),
+    materialsEmpty: document.getElementById('materials-empty'),
+    materialsHistory: document.getElementById('materials-history'),
+    printerGoalDesc: document.getElementById('printer-goal-desc')
   };
 
   function roundMoney(value){
@@ -693,12 +735,21 @@
     sales.forEach(function(sale){ profit += sale.profit; xp += sale.xp; });
     return { profit: roundMoney(profit), xp: xp, count: sales.length };
   }
+  function materialsTotal(){
+    var total = 0;
+    materials.forEach(function(item){ total += item.value; });
+    return roundMoney(total);
+  }
+  function missionGoal(){
+    return roundMoney(PRINTER_GOAL + materialsTotal());
+  }
   function achievementState(t){
+    var goal = missionGoal();
     return {
       first: t.count >= 1,
       five: t.count >= 5,
-      half: t.profit >= GOAL / 2,
-      goal: t.profit >= GOAL
+      half: t.profit >= goal / 2,
+      goal: t.profit >= goal
     };
   }
   function setFeedback(message, isError){
@@ -753,12 +804,36 @@
     });
     return normalized;
   }
+  function normalizeMaterials(rawMaterials, strict){
+    if (!Array.isArray(rawMaterials)) {
+      if (strict) throw new Error('invalid');
+      return [];
+    }
+    var normalized = [];
+    rawMaterials.slice(0, 1000).forEach(function(item, index){
+      var value = Number(item && item.value);
+      var valid = item && typeof item.name === 'string' && item.name.trim() &&
+        isFinite(value) && value > 0 && value <= 100000;
+      if (!valid) {
+        if (strict) throw new Error('invalid');
+        return;
+      }
+      normalized.push({
+        id: String(item.id || ('material-restaurado-' + index + '-' + Date.now())),
+        name: item.name.trim().slice(0, 80),
+        value: roundMoney(value),
+        at: item.at || new Date().toISOString()
+      });
+    });
+    return normalized;
+  }
   function normalizeCount(value){
     var count = Math.floor(Number(value));
     return isFinite(count) && count > 0 ? Math.min(count, 100000) : 0;
   }
   function applyState(state){
     sales = normalizeSales(state && state.sales, false);
+    materials = normalizeMaterials(state && state.materials, false);
     printedCount = normalizeCount(state && state.printed);
     createdCount = normalizeCount(state && state.created);
   }
@@ -767,10 +842,12 @@
     if (!storage) return false;
     try {
       storage.setItem(STORAGE_KEY, JSON.stringify({
-        version: 2,
+        version: 3,
         savedAt: new Date().toISOString(),
-        goal: GOAL,
+        goal: missionGoal(),
+        printerGoal: PRINTER_GOAL,
         sales: sales,
+        materials: materials,
         printed: printedCount,
         created: createdCount
       }));
@@ -786,7 +863,7 @@
       var raw = storage.getItem(STORAGE_KEY);
       if (!raw) return false;
       applyState(JSON.parse(raw));
-      return sales.length > 0 || printedCount > 0 || createdCount > 0;
+      return sales.length > 0 || materials.length > 0 || printedCount > 0 || createdCount > 0;
     } catch (error) {
       return false;
     }
@@ -800,7 +877,7 @@
   function goalsState(){
     var profit = totals().profit;
     return {
-      printer:  { current: Math.min(profit, GOAL),          target: GOAL,          done: profit >= GOAL },
+      printer:  { current: Math.min(profit, missionGoal()), target: missionGoal(), done: profit >= missionGoal() },
       filament: { current: Math.min(profit, FILAMENT_GOAL), target: FILAMENT_GOAL, done: profit >= FILAMENT_GOAL },
       printed:  { current: Math.min(printedCount, PRINTED_GOAL), target: PRINTED_GOAL, done: printedCount >= PRINTED_GOAL },
       created:  { current: Math.min(createdCount, CREATED_GOAL), target: CREATED_GOAL, done: createdCount >= CREATED_GOAL }
@@ -840,7 +917,7 @@
 
       var value = card.querySelector('.goal-value');
       if (key === 'printer') {
-        value.textContent = money.format(goal.current) + ' de ' + money.format(GOAL);
+        value.textContent = money.format(goal.current) + ' de ' + money.format(missionGoal());
       } else if (key === 'filament') {
         value.textContent = money.format(goal.current) + ' de ' + money.format(FILAMENT_GOAL) + ' reservados';
       } else if (key === 'printed') {
@@ -875,8 +952,10 @@
 
   function render(){
     var t = totals();
-    var remaining = Math.max(0, roundMoney(GOAL - t.profit));
-    var percent = GOAL > 0 ? (t.profit / GOAL) * 100 : 0;
+    var goal = missionGoal();
+    var matTotal = materialsTotal();
+    var remaining = Math.max(0, roundMoney(goal - t.profit));
+    var percent = goal > 0 ? (t.profit / goal) * 100 : 0;
     var level = Math.floor(t.profit / LEVEL_STEP) + 1;
     var levelName = LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)];
     var nextLevelAt = level * LEVEL_STEP;
@@ -886,9 +965,9 @@
     els.sales.textContent = String(t.count);
     els.remaining.textContent = money.format(remaining);
     els.level.textContent = level + ' · ' + levelName;
-    if (t.profit >= GOAL) {
-      els.next.textContent = 'Meta batida: a impressora está paga pelo lucro das vendas.';
-    } else if (nextLevelAt >= GOAL) {
+    if (t.profit >= goal) {
+      els.next.textContent = 'Meta batida: impressora e materiais pagos pelo lucro das vendas.';
+    } else if (nextLevelAt >= goal) {
       els.next.textContent = 'Faltam ' + money.format(remaining) + ' de lucro para bater a meta.';
     } else {
       els.next.textContent = 'Faltam ' + money.format(roundMoney(nextLevelAt - t.profit)) +
@@ -904,7 +983,9 @@
       var key = item.getAttribute('data-achievement');
       var unlocked = !!state[key];
       var status = item.querySelector('.status');
-      var lockedText = status.getAttribute('data-locked') || status.textContent;
+      var lockedText = key === 'half' ? 'Bloqueada — ' + money.format(roundMoney(goal / 2)) + ' de lucro' :
+        key === 'goal' ? 'Bloqueada — ' + money.format(goal) + ' de lucro' :
+        (status.getAttribute('data-locked') || status.textContent);
       status.setAttribute('data-locked', lockedText);
       item.classList.toggle('unlocked', unlocked);
       status.textContent = unlocked ? 'Conquistada' : lockedText;
@@ -912,8 +993,69 @@
         (key === 'first' ? '1' : key === 'five' ? '5' : key === 'half' ? '½' : '★');
     });
 
+    els.missionGoalText.textContent = money.format(goal);
+    els.progressHalf.textContent = 'Metade: ' + money.format(roundMoney(goal / 2));
+    els.progressGoal.textContent = 'Meta: ' + money.format(goal);
+    els.goalBreakdown.textContent = '';
+    [
+      'Impressora: ' + money.format(PRINTER_GOAL),
+      '+ Materiais: ' + money.format(matTotal),
+      '= Meta total: ' + money.format(goal)
+    ].forEach(function(text, index){
+      var span = document.createElement('span');
+      if (index === 2) span.className = 'total';
+      span.textContent = text;
+      els.goalBreakdown.appendChild(span);
+    });
+    els.printerGoalDesc.textContent = '';
+    els.printerGoalDesc.appendChild(document.createTextNode('Juntar '));
+    var strongGoal = document.createElement('strong');
+    strongGoal.textContent = money.format(goal);
+    els.printerGoalDesc.appendChild(strongGoal);
+    els.printerGoalDesc.appendChild(document.createTextNode(
+      ' de lucro com as vendas e quitar a A1 Mini (' + money.format(PRINTER_GOAL) +
+      ') e os materiais (' + money.format(matTotal) + ').'));
+
+    els.materialsEmpty.hidden = materials.length > 0;
+    els.materialsHistory.textContent = '';
+    materials.forEach(function(item){
+      var li = document.createElement('li');
+      var main = document.createElement('div');
+      var name = document.createElement('div');
+      var meta = document.createElement('div');
+      var side = document.createElement('div');
+      var value = document.createElement('div');
+      var remove = document.createElement('button');
+      name.className = 'sale-name';
+      name.textContent = item.name;
+      meta.className = 'sale-meta';
+      meta.textContent = formatDate(item.at) + ' · entrou na meta da missão';
+      main.appendChild(name);
+      main.appendChild(meta);
+      side.className = 'sale-side';
+      value.className = 'material-value';
+      value.textContent = money.format(item.value);
+      remove.type = 'button';
+      remove.className = 'small-btn danger';
+      remove.textContent = 'Remover';
+      remove.setAttribute('aria-label', 'Remover compra de material ' + item.name);
+      remove.addEventListener('click', function(){
+        materials = materials.filter(function(m){ return m.id !== item.id; });
+        resetClear();
+        var saved = persist();
+        render();
+        setFeedback('Compra removida da meta: ' + item.name + ' (' + money.format(item.value) +
+          '). Nova meta total: ' + money.format(missionGoal()) + '.' + savedNote(saved), !saved);
+      });
+      side.appendChild(value);
+      side.appendChild(remove);
+      li.appendChild(main);
+      li.appendChild(side);
+      els.materialsHistory.appendChild(li);
+    });
+
     els.empty.hidden = t.count > 0;
-    var hasProgress = t.count > 0 || printedCount > 0 || createdCount > 0;
+    var hasProgress = t.count > 0 || materials.length > 0 || printedCount > 0 || createdCount > 0;
     els.download.disabled = !hasProgress;
     els.clear.disabled = !hasProgress;
     els.history.textContent = '';
@@ -1006,6 +1148,37 @@
     });
   });
 
+  function addMaterial(){
+    var name = els.materialName.value.trim().slice(0, 80);
+    var rawValue = els.materialValue.value.trim().replace(/\s/g, '').replace(/^R\$/, '');
+    if (rawValue.indexOf(',') !== -1) rawValue = rawValue.replace(/\./g, '').replace(',', '.');
+    var value = roundMoney(parseFloat(rawValue));
+    if (!name || !isFinite(value) || value <= 0 || value > 100000) {
+      setFeedback('Preenche o nome do material e um valor válido, ex.: PETG preto 1 kg e 45,90.', true);
+      (!name ? els.materialName : els.materialValue).focus();
+      return;
+    }
+    materials.unshift({
+      id: Date.now() + '-material-' + materials.length,
+      name: name,
+      value: value,
+      at: new Date().toISOString()
+    });
+    els.materialName.value = '';
+    els.materialValue.value = '';
+    resetClear();
+    var saved = persist();
+    render();
+    setFeedback('Material registrado: ' + name + ' (' + money.format(value) +
+      '). Nova meta total: ' + money.format(missionGoal()) + '.' + savedNote(saved), !saved);
+  }
+  els.addMaterial.addEventListener('click', addMaterial);
+  [els.materialName, els.materialValue].forEach(function(input){
+    input.addEventListener('keydown', function(event){
+      if (event.key === 'Enter') { event.preventDefault(); addMaterial(); }
+    });
+  });
+
   function changeCounter(kind, delta){
     var goalsBefore = goalsState();
     if (kind === 'printed') {
@@ -1030,10 +1203,12 @@
 
   els.download.addEventListener('click', function(){
     var payload = {
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
-      goal: GOAL,
+      goal: missionGoal(),
+      printerGoal: PRINTER_GOAL,
       sales: sales,
+      materials: materials,
       printed: printedCount,
       created: createdCount
     };
@@ -1059,6 +1234,7 @@
         var parsed = JSON.parse(String(reader.result || ''));
         var rawSales = Array.isArray(parsed) ? parsed : parsed.sales;
         sales = normalizeSales(rawSales, true);
+        materials = normalizeMaterials(parsed && parsed.materials, false);
         printedCount = normalizeCount(parsed && parsed.printed);
         createdCount = normalizeCount(parsed && parsed.created);
         resetClear();
@@ -1066,7 +1242,7 @@
         render();
         setFeedback('Backup restaurado: ' + sales.length +
           (sales.length === 1 ? ' venda carregada' : ' vendas carregadas') +
-          ', ' + printedCount + ' itens tabacaria e ' + createdCount +
+          ', ' + materials.length + ' compras de material, ' + printedCount + ' itens tabacaria e ' + createdCount +
           ' produtos novos.' + savedNote(saved), !saved);
       } catch (error) {
         setFeedback('Não consegui restaurar esse arquivo. Confira se é o backup de vendas da Wolfbyte.', true);
@@ -1088,15 +1264,16 @@
     clearTimer = null;
   }
   els.clear.addEventListener('click', function(){
-    if (!sales.length && !printedCount && !createdCount) return;
+    if (!sales.length && !materials.length && !printedCount && !createdCount) return;
     if (!clearArmed) {
       clearArmed = true;
       els.clear.textContent = 'Confirmar limpeza';
-      setFeedback('Toque em “Confirmar limpeza” para apagar vendas, contadores e evolução salvos neste navegador.');
+      setFeedback('Toque em “Confirmar limpeza” para apagar vendas, compras de material, contadores e evolução salvos neste navegador.');
       clearTimer = window.setTimeout(resetClear, 5000);
       return;
     }
     sales = [];
+    materials = [];
     printedCount = 0;
     createdCount = 0;
     resetClear();
@@ -1122,7 +1299,8 @@
   render();
   if (hadSavedProgress) {
     setFeedback('Progresso carregado deste navegador: ' + sales.length +
-      (sales.length === 1 ? ' venda' : ' vendas') + ', ' + printedCount +
+      (sales.length === 1 ? ' venda' : ' vendas') + ', ' + materials.length +
+      ' compras de material, ' + printedCount +
       ' itens tabacaria e ' + createdCount + ' produtos novos. Pode continuar de onde parou.');
   }
 })();
