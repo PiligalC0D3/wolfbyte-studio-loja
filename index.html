@@ -961,6 +961,7 @@
   }
   function applyState(state){
     sales = normalizeSales(state && state.sales, false);
+    if (!sales.some(function(x){return x.id==='marinho-2026-12-30';})) sales.push({id:'marinho-2026-12-30',name:'Marinho Tabacaria — 5 capas',price:50,profit:35,xp:35,at:'2026-12-30T13:28:00-03:00'});
     materials = normalizeMaterials(state && state.materials, false);
     seededMaterials = !!(state && state.seededMaterials);
     seededAccessories = !!(state && state.seededAccessories);
